@@ -25,6 +25,26 @@ DEFAULT_ALIASES: Dict[str, List[str]] = {
     "梯度爆炸": ["exploding gradient"],
     "词向量": ["word embedding", "词嵌入"],
     "transformer": ["Transformer", "transformers"],
+    # 数据结构课（讲解型 seed）中英别名
+    "线性表": ["linear list", "限性表"],
+    "顺序表": ["sequential list", "顺序存储"],
+    "sequential list": ["顺序表", "逻辑相邻", "物理相邻"],
+    "单链表": ["singly linked list", "单链"],
+    "singly linked list": ["单链表", "单链"],
+    "circular queue": ["循环队列", "环状", "取余"],
+    "undirected graph": ["无向图", "边"],
+    "directed graph": ["有向图", "弧"],
+    "尾插法": ["表尾指针", "尾指针", "尾部插入"],
+    "队满": ["对满", "size", "maxsize"],
+    "计数变量": ["size", "tag", "对满", "对空"],
+    "循环队列": ["circular queue", "环状队列", "环状", "取余"],
+    "双端队列": ["deque", "双端", "双端对列"],
+    "先序遍历": ["先根遍历", "先序便利", "根左右"],
+    "中序遍历": ["中序便利", "终序便利", "左根右"],
+    "后序遍历": ["后序便利", "左右根"],
+    "二叉树": ["二叉数", "二差数"],
+    "引用参数": ["引用类型", "引用符号", "带回来"],
+    "malloc": ["maloc", "申请", "释放", "free"],
 }
 
 
