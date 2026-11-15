@@ -200,9 +200,21 @@ class SpeechSearcher:
         if video_id not in self.indexes:
             raise KeyError(f"video {video_id} not indexed")
         idx = self.indexes[video_id]
-        # 别名/ASR 同音扩展后检索（双视图索引已含 raw+norm）
+        # 别名扩展；并用 ASR 同音污染 query 只扩召回中心，精修仍用规范 query
+        from ..ingest.asr_normalize import ASR_FIX_PAIRS
+
+        raw_q = query
         query = QueryRewriter().rewrite(query, expand_aliases=True)
         centers = self.hybrid_centers(video_id, query, topn=topn_centers)
+        # ASR 反向：遍历→便利，让错字转写也能贡献中心点
+        q_asr = raw_q
+        for wrong, right in ASR_FIX_PAIRS:
+            if right in q_asr:
+                q_asr = q_asr.replace(right, wrong)
+        if q_asr != raw_q:
+            for cen in self.hybrid_centers(video_id, q_asr, topn=2):
+                if all(abs(cen - c) >= 15 for c in centers):
+                    centers.append(cen)
         if fuse_twopass:
             for cen in self.bm25_centers(video_id, query, topn=1):
                 if all(abs(cen - c) >= 15 for c in centers):
