@@ -69,7 +69,7 @@ HF_HOME=/Volumes/T7/hf-cache HF_HUB_OFFLINE=1 \
 | C | Dense∪BM25 多中心 hyb3 | 0.567 | **0.800** | test 达线，dev 掉点 |
 | D | tp\|hyb 路由 / union RRF | 0.67–0.70 | 0.67–0.73 | 双端未齐 |
 | E | ASR 全量归一 | hyb3 test 略降 | — | 负迁移 |
-| F | **双视图(raw+norm) + 英文别名改写 + hyb3** | **0.700** | **0.767** | 当前最佳平衡 |
+| F | **双视图(raw+norm) + 别名改写 + hyb3** | **0.700** | **0.767** | 当前最佳平衡（已推送） |
 | — | oracle(tp∨hyb) / fuse 池 | DEV 池可达 0.80 | — | 终局排序仍是瓶颈 |
 
 ### 卡点
