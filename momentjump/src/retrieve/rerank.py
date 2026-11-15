@@ -18,7 +18,10 @@ class Reranker:
         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
         from sentence_transformers import CrossEncoder  # 延迟导入
 
-        self._model = CrossEncoder(self.model_name)
+        from .dense import _resolve_local_snapshot
+
+        local = _resolve_local_snapshot(self.model_name)
+        self._model = CrossEncoder(local)
 
     def rerank(
         self,

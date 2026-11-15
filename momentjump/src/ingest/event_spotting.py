@@ -10,7 +10,7 @@ README 待办清单（参考 arXiv:2506.17144）。
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from ..segment import TimedText
 
