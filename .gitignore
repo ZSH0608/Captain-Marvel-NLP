@@ -44,3 +44,16 @@ Thumbs.db
 momentjump/outputs/
 # ---- 其他 ----
 transcribe_speech.py
+
+# ---- 文档二进制（以 .md 为源，.docx/.pdf 为导出物，不入库）----
+*.docx
+*.pdf
+!Team_CaptainMarvel_Proposal.pdf
+
+# ---- T7 外置数据软链（机器相关，不入库）----
+momentjump/data/t7_momentjump
+momentjump/data/audio_match
+
+# ---- 生成物 / 临时评测输出 ----
+momentjump/data/reports/fusion_pred_events.json
+momentjump/data/reports/*.log
