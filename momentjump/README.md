@@ -20,7 +20,8 @@ momentjump/
 ├── src/
 │   ├── segment.py            # Segment / TimedText 数据单元
 │   ├── ingest/               # 离线入库：asr / srt_parse / chunking / index_builder
-│   ├── retrieve/             # 在线检索：bm25 / dense / hybrid / rewrite / rerank
+│   ├── retrieve/             # 在线检索：bm25 / dense / hybrid / rewrite / rerank / unified_search
+│   ├── unified/              # 统一共享空间：encoders（BGE 锚点 + CLIP 视觉投影）/ frames
 │   ├── eval/                 # 评测：R@K / mIoU / 时间误差
 │   └── api/                  # FastAPI 服务
 ├── app/streamlit_app.py      # Streamlit 前端
@@ -49,7 +50,7 @@ cd momentjump
 python -m pytest tests/ -v
 ```
 
-当前 29 个测试全部通过（segment / chunking / srt_parse / hybrid / rewrite / metrics）。
+当前 45 个测试全部通过（segment / chunking / srt_parse / hybrid / rewrite / metrics / unified_search）。
 
 ## 快速开始（数据就绪后）
 
