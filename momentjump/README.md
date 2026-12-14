@@ -20,7 +20,7 @@ momentjump/
 ├── src/
 │   ├── segment.py            # Segment / TimedText 数据单元
 │   ├── ingest/               # 离线入库：asr / srt_parse / chunking / index_builder
-│   ├── retrieve/             # 在线检索：bm25 / dense / hybrid / rewrite / rerank / unified_search
+│   ├── retrieve/             # 在线检索：bm25 / dense / hybrid / rewrite / rerank / unified_search / unified_head / modality_fusion
 │   ├── unified/              # 统一共享空间：encoders（BGE 锚点 + CLIP 视觉投影）/ frames
 │   ├── eval/                 # 评测：R@K / mIoU / 时间误差
 │   └── api/                  # FastAPI 服务
@@ -50,7 +50,7 @@ cd momentjump
 python -m pytest tests/ -v
 ```
 
-当前 45 个测试全部通过（segment / chunking / srt_parse / hybrid / rewrite / metrics / unified_search）。
+当前 48 个测试全部通过（segment / chunking / srt_parse / hybrid / rewrite / metrics / unified_search / modality_fusion）。
 
 ## 快速开始（数据就绪后）
 

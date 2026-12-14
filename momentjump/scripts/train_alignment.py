@@ -74,6 +74,11 @@ def main() -> None:
     ap.add_argument("--out", default="outputs/unified/frame_proj.pt")
     args = ap.parse_args()
 
+    # 强制离线：模型已缓存于 T7，避免 transformers 加载 pytorch_model.bin 时
+    # 后台做 safetensors 转换检查触发联网超时。
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+
     import torch
 
     clip_encoder = UnifiedEncoder()
